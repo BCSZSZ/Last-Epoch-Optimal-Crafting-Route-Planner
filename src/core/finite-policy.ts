@@ -123,11 +123,22 @@ export async function solveCompactProfile(request: PlanRequest, catalog: Catalog
   const graphType = profile === 'BLOOD' ? 'BLOOD' : 'NORMAL';
   let graph = entry.graphs[graphType];
   if (graph && graph.states.length > maxStates) return null;
+  let graphComplete = false;
   try {
     if (!graph) graph = new CompactGraph(domain, graphType, catalog.model.parameters, maxStates, hooks.stopped);
-    const root = graph.include(domain.initial, hooks.stopped); entry.graphs[graphType] = graph;
-    let solution = entry.solutions[profile]?.size === graph.states.length && entry.solutions[profile]!.maximumFp >= maximumFp ? entry.solutions[profile]!.solution : undefined;
-    if (!solution) { solution = await solveCompactGraph(graph, profile, catalog.model.parameters, hooks, undefined, maximumFp); entry.solutions[profile] = { size: graph.states.length, solution, maximumFp }; }
+    const root = graph.include(domain.initial, hooks.stopped); entry.graphs[graphType] = graph; graphComplete = true;
+    const cached = entry.solutions[profile]?.size === graph.states.length ? entry.solutions[profile] : undefined;
+    let solution = cached && cached.maximumFp >= maximumFp ? cached.solution : undefined;
+    if (!solution) {
+      const size = graph.states.length;
+      solution = await solveCompactGraph(graph, profile, catalog.model.parameters, { ...hooks,
+        checkpoint: (partial, fp) => {
+          entry.solutions[profile] = { size, solution: partial, maximumFp: fp };
+          hooks.checkpoint?.(partial, fp);
+        },
+      }, undefined, maximumFp, cached?.solution);
+      entry.solutions[profile] = { size: graph.states.length, solution, maximumFp };
+    }
     const p = solution.values[maximumFp][root], error = root < 2 ? 0 : solution.errors[maximumFp];
     const probability = { lower: Math.max(0, p - error), upper: Math.min(1, p + error) };
     const policy = exportPolicy(graph, solution, root, maximumFp), a = solution.policies[maximumFp][root];
@@ -139,6 +150,13 @@ export async function solveCompactProfile(request: PlanRequest, catalog: Catalog
       ...policy, ...(hooks.includeSteps === false ? {} : { stepPlan: buildFiniteSteps(graph, solution, root, maximumFp) }), states: graph.states.length, optimalityGapUpper: 2 * error, maximumResidual: solution.maximumResidual,
       scope: '100级等权合法词缀池、两条普通栏T7来源、两条指定T7目标。按完整状态与剩余FP选择下一步。', note: null };
   } catch (error) {
-    cache.delete(key); if (error instanceof FiniteStateLimit) return null; throw error;
+    if (!graphComplete) {
+      // include() may have partially expanded a shared graph. Discard that graph
+      // and its dependent solutions, while retaining the other graph family.
+      delete entry.graphs[graphType];
+      for (const type of graphType === 'BLOOD' ? ['BLOOD'] as const : ['NORMAL', 'ICE'] as const) delete entry.solutions[type];
+    }
+    if (error instanceof FiniteStateLimit) return null;
+    cache.delete(key); throw error;
   }
 }

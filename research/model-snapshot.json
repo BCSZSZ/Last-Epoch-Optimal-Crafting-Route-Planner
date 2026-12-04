@@ -189,7 +189,7 @@
     "research/ui-validation/slot-targets-local-parity.json": "8f477cdcbf7c2bcf04a29d2147d2eba82e79323dfcdb89a14cfe04b2c8f73416",
     "research/ui-validation/slot-targets-public-parity.json": "2ab6c4befaa5f0a9d22a6e8cd8ca221db9e1bb642feb44b78ae0866bca73a468",
     "src/core/policy.json": "8917aad6d1077eff2b043ff68a3b8ff8b54257cf4105cf3bc9fdf8bbd03fa1cb",
-    "src/generated/model.json": "c2f21802c2578240dffa9e9b301a0b734ddec01aae2824cc2a4cc45ce7f4bf58"
+    "src/generated/model.json": "106da45fef9e3597c6e2b0c7a53d8765215d867ec581b5d464eba7433cd08f8d"
   },
   "modelId": "le-1.5.3-26087601-r14-finite48-three-profiles",
   "phase": "PUBLIC_PREVIEW",
@@ -250,7 +250,7 @@
     "recommendedAtLeast": 0.25,
     "userSelectedInitialFp": true
   },
-  "productionModelId": "le-1.5.3-iid-c3ccb12755bdac80",
+  "productionModelId": "le-1.5.3-iid-6ea5efe603e884ba",
   "productionReady": false,
   "referenceExampleModels": [
     "INDEPENDENT_NORMALIZED_WEIGHTS_AND_UNIFORM_PERMUTATIONS",
@@ -260,7 +260,7 @@
   "remainingAcceptance": [
     "PHYSICAL_LOW_END_DEVICE"
   ],
-  "researchRevision": "530f49222b9a3d7e8e612948d5d8bc6f409f069ba9b0e586df4c7a459fa65b80",
+  "researchRevision": "08aa1807151f148720c1df34d56c54d7f37b1ad11b2c3828bc5c7eaac2e9cda5",
   "rngQualification": "Audited native control flow, binary64 nominal thresholds, current normalized craft weights, independent draws and uniform changed Havoc layouts. Arithmetic enclosures do not enclose all differences from native seeded-client RNG.",
   "schemaVersion": 2,
   "steamBuildId": 26087601,

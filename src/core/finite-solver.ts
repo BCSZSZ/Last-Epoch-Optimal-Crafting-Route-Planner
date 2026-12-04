@@ -19,6 +19,8 @@ export interface FiniteSolveHooks {
   readonly stopped: () => boolean;
   readonly yieldControl?: () => Promise<void>;
   readonly progress?: (fp: number, states: number) => void;
+  /** Publish only fully solved balance layers, including both reward vectors. */
+  readonly checkpoint?: (solution: CompactSolution, maximumFp: number) => void;
 }
 type CostParameters = Parameters<typeof boundedCostKernel>[4];
 
@@ -33,35 +35,56 @@ export function compactCosts(profile: FpType, parameters: CostParameters, maximu
  * residual/rounding and lower-balance errors give an a-posteriori uniform bound
  * for both optimal values and the exported greedy policy (not residual alone).
  */
-export async function solveCompactGraph(graph: CompactGraph, profile: FpType, parameters: CostParameters, hooks: FiniteSolveHooks, fixedPolicies?: readonly Int16Array[], maximumFp = DEFAULT_INITIAL_FP): Promise<CompactSolution> {
+export async function solveCompactGraph(graph: CompactGraph, profile: FpType, parameters: CostParameters, hooks: FiniteSolveHooks, fixedPolicies?: readonly Int16Array[], maximumFp = DEFAULT_INITIAL_FP, previous?: CompactSolution): Promise<CompactSolution> {
+  // Keep the declared state/action/edge order, but traverse contiguous arrays in
+  // the repeated Bellman and reward sweeps instead of nested object iterators.
+  const stateOffsets = new Int32Array(graph.states.length + 1), edgeOffsets: number[] = [0];
+  const destinations: number[] = [], kernels: number[] = [], probabilities: number[] = [];
+  let actionCount = 0;
+  for (let s = 0; s < graph.actions.length; s++) {
+    stateOffsets[s] = actionCount;
+    for (const action of graph.actions[s]) {
+      for (const e of action.edges) { destinations.push(e.to); kernels.push(e.kernel); probabilities.push(e.p); }
+      edgeOffsets.push(destinations.length); actionCount++;
+    }
+  }
+  stateOffsets[graph.states.length] = actionCount;
+  const edgeStarts = Int32Array.from(edgeOffsets), to = Int32Array.from(destinations), kernel = Int16Array.from(kernels), p = Float64Array.from(probabilities);
+  const coefficients = new Float64Array(to.length), constants = new Float64Array(actionCount), self = new Float64Array(actionCount);
   const choices = graph.actions.map(actions => actions.map((_, index) => index));
   const candidates = (s: number, fp: number): readonly number[] =>
     fixedPolicies ? (fixedPolicies[fp][s] < 0 ? [] : [fixedPolicies[fp][s]]) : choices[s];
-  const n = graph.states.length, costs = compactCosts(profile, parameters, maximumFp), values: Float64Array[] = [new Float64Array(n)],
-    policies: Int16Array[] = [new Int16Array(n).fill(-1)], actualCosts: Float64Array[] = [new Float64Array(n)],
-    successfulCosts: Float64Array[] = [new Float64Array(n)], errors = [0];
-  values[0][1] = 1; let maximumResidual = 0;
+  const n = graph.states.length, costs = compactCosts(profile, parameters, maximumFp), values: Float64Array[] = previous ? [...previous.values] : [new Float64Array(n)],
+    policies: Int16Array[] = previous ? [...previous.policies] : [new Int16Array(n).fill(-1)], actualCosts: Float64Array[] = previous ? [...previous.actualCosts] : [new Float64Array(n)],
+    successfulCosts: Float64Array[] = previous ? [...previous.successfulCosts] : [new Float64Array(n)], errors = previous ? [...previous.errors] : [0];
+  const lower = costs.map(() => new Float64Array(n)), paid = new Float64Array(to.length);
+  values[0][1] = 1; let maximumResidual = previous?.maximumResidual ?? 0;
   const check = () => { if (hooks.stopped()) throw new FiniteStateLimit('有限FP求解达到本次执行预算'); };
-  for (let fp = 1; fp <= maximumFp; fp++) {
+  for (let fp = values.length; fp <= maximumFp; fp++) {
     check(); const same = costs.map(k => k[fp].find(b => b.fp === fp)?.p ?? 0);
-    const lower = costs.map(() => new Float64Array(n));
+    for (const out of lower) out.fill(0);
     for (let k = 0; k < costs.length; k++) for (const b of costs[k][fp]) if (b.fp < fp) {
       const old = values[b.fp], out = lower[k]; for (let s = 1; s < n; s++) out[s] += b.p * old[s];
     }
-    const constants = graph.actions.map(actions => new Float64Array(actions.length));
-    const self = graph.actions.map(actions => new Float64Array(actions.length));
-    for (let s = 2; s < n; s++) graph.actions[s].forEach((action, a) => action.edges.forEach(e => {
-      constants[s][a] += e.p * lower[e.kernel][e.to]; if (e.to === s) self[s][a] += e.p * same[e.kernel];
-    }));
+    constants.fill(0); self.fill(0);
+    for (let e = 0; e < to.length; e++) coefficients[e] = p[e] * same[kernel[e]];
+    for (let s = 2; s < n; s++) for (let a = stateOffsets[s]; a < stateOffsets[s + 1]; a++) {
+      for (let e = edgeStarts[a]; e < edgeStarts[a + 1]; e++) {
+        constants[a] += p[e] * lower[kernel[e]][to[e]];
+        if (to[e] === s) self[a] += coefficients[e];
+      }
+    }
     const v = new Float64Array(n), policy = new Int16Array(n).fill(-1); v[1] = 1; let converged = false;
     for (let it = 0; it < 512; it++) {
       if (!(it & 7)) check(); let delta = 0;
       for (let s = 2; s < n; s++) {
         let best = 0;
-        for (const a of candidates(s, fp)) {
-          let q = constants[s][a];
-          for (const e of graph.actions[s][a].edges) if (e.to !== s) q += e.p * same[e.kernel] * v[e.to];
-          q /= 1 - self[s][a]; if (q > best) best = q;
+        const first = fixedPolicies ? stateOffsets[s] + fixedPolicies[fp][s] : stateOffsets[s];
+        const end = fixedPolicies ? (fixedPolicies[fp][s] < 0 ? first : first + 1) : stateOffsets[s + 1];
+        for (let a = first; a < end; a++) {
+          let q = constants[a];
+          for (let e = edgeStarts[a]; e < edgeStarts[a + 1]; e++) if (to[e] !== s) q += coefficients[e] * v[to[e]];
+          q /= 1 - self[a]; if (q > best) best = q;
         }
         best = Math.min(1, Math.max(0, best)); delta = Math.max(delta, Math.abs(best - v[s])); v[s] = best;
       }
@@ -73,8 +96,8 @@ export async function solveCompactGraph(graph: CompactGraph, profile: FpType, pa
       let best = 0, chosen = -1;
       const qs: number[] = [];
       for (const a of candidates(s, fp)) {
-        const action = graph.actions[s][a];
-        let q = constants[s][a]; for (const e of action.edges) q += e.p * same[e.kernel] * v[e.to];
+        const index = stateOffsets[s] + a;
+        let q = constants[index]; for (let e = edgeStarts[index]; e < edgeStarts[index + 1]; e++) q += coefficients[e] * v[to[e]];
         qs[a] = q;
         if (q > best) { best = q; chosen = a; }
       }
@@ -107,27 +130,34 @@ export async function solveCompactGraph(graph: CompactGraph, profile: FpType, pa
     }
     errors.push(bound); values.push(v); policies.push(policy);
     const evaluateReward = (history: readonly Float64Array[], successOnly: boolean): Float64Array => {
-      const before = costs.map(() => new Float64Array(n));
+      const before = lower;
+      for (const out of before) out.fill(0);
       for (let k = 0; k < costs.length; k++) for (const b of costs[k][fp]) {
         const out = before[k], prev = b.fp < fp ? history[b.fp] : null, success = successOnly ? values[b.fp] : null;
         for (let s = 0; s < n; s++) out[s] += b.p * ((fp - b.fp) * (success ? success[s] : 1) + (prev?.[s] ?? 0));
       }
+      for (let s = 2; s < n; s++) if (policy[s] >= 0) {
+        const a = stateOffsets[s] + policy[s];
+        for (let e = edgeStarts[a]; e < edgeStarts[a + 1]; e++) paid[e] = p[e] * before[kernel[e]][to[e]];
+      }
       const reward = new Float64Array(n);
       for (let it = 0; it < 512; it++) {
-        let delta = 0;
+        if (!(it & 7)) check(); let delta = 0;
         for (let s = 2; s < n; s++) {
-          const a = policy[s]; if (a < 0) continue; let q = 0, loop = 0;
-          for (const e of graph.actions[s][a].edges) {
-            q += e.p * before[e.kernel][e.to];
-            if (e.to === s) loop += e.p * same[e.kernel]; else q += e.p * same[e.kernel] * reward[e.to];
+          if (policy[s] < 0) continue;
+          const a = stateOffsets[s] + policy[s]; let q = 0;
+          for (let e = edgeStarts[a]; e < edgeStarts[a + 1]; e++) {
+            q += paid[e];
+            if (to[e] !== s) q += coefficients[e] * reward[to[e]];
           }
-          q /= 1 - loop; delta = Math.max(delta, Math.abs(q - reward[s])); reward[s] = q;
+          q /= 1 - self[a]; delta = Math.max(delta, Math.abs(q - reward[s])); reward[s] = q;
         }
         if (delta < 2e-11) return reward;
       }
       throw new FiniteStateLimit('实际FP消耗统计尚未收敛');
     };
     actualCosts.push(evaluateReward(actualCosts, false)); successfulCosts.push(evaluateReward(successfulCosts, true));
+    hooks.checkpoint?.({ values: values.slice(), policies: policies.slice(), actualCosts: actualCosts.slice(), successfulCosts: successfulCosts.slice(), errors: errors.slice(), costs, maximumResidual }, fp);
     if (fp % 4 === 0) { hooks.progress?.(fp, n); await hooks.yieldControl?.(); }
   }
   return { values, policies, actualCosts, successfulCosts, errors, costs, maximumResidual };

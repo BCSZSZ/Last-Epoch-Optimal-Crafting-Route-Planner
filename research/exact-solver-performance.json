@@ -1,0 +1,655 @@
+{
+  "node": "v22.21.1",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12700",
+  "platform": "win32",
+  "trials": 3,
+  "records": [
+    {
+      "version": "baseline",
+      "trial": 0,
+      "caseId": "C001",
+      "runs": [
+        {
+          "temperature": "cold",
+          "milliseconds": 13166.8452,
+          "digest": "2caf7690c046597c03dc9cb80477994bfdeb2215a6d1a77cf6d842082c31ed2c",
+          "profiles": [
+            {
+              "profile": "NORMAL",
+              "states": 4259,
+              "probability": 0.298957200078749
+            },
+            {
+              "profile": "ICE",
+              "states": 4259,
+              "probability": 0.4501983128188612
+            },
+            {
+              "profile": "BLOOD",
+              "states": 4259,
+              "probability": 0.29895720007874904
+            }
+          ]
+        },
+        {
+          "temperature": "warm",
+          "milliseconds": 192.97410000000127,
+          "digest": "2caf7690c046597c03dc9cb80477994bfdeb2215a6d1a77cf6d842082c31ed2c",
+          "profiles": [
+            {
+              "profile": "NORMAL",
+              "states": 4259,
+              "probability": 0.298957200078749
+            },
+            {
+              "profile": "ICE",
+              "states": 4259,
+              "probability": 0.4501983128188612
+            },
+            {
+              "profile": "BLOOD",
+              "states": 4259,
+              "probability": 0.29895720007874904
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "optimized",
+      "trial": 0,
+      "caseId": "C001",
+      "runs": [
+        {
+          "temperature": "cold",
+          "milliseconds": 4891.9281,
+          "digest": "2caf7690c046597c03dc9cb80477994bfdeb2215a6d1a77cf6d842082c31ed2c",
+          "profiles": [
+            {
+              "profile": "NORMAL",
+              "states": 4259,
+              "probability": 0.298957200078749
+            },
+            {
+              "profile": "ICE",
+              "states": 4259,
+              "probability": 0.4501983128188612
+            },
+            {
+              "profile": "BLOOD",
+              "states": 4259,
+              "probability": 0.29895720007874904
+            }
+          ]
+        },
+        {
+          "temperature": "warm",
+          "milliseconds": 183.42679999999928,
+          "digest": "2caf7690c046597c03dc9cb80477994bfdeb2215a6d1a77cf6d842082c31ed2c",
+          "profiles": [
+            {
+              "profile": "NORMAL",
+              "states": 4259,
+              "probability": 0.298957200078749
+            },
+            {
+              "profile": "ICE",
+              "states": 4259,
+              "probability": 0.4501983128188612
+            },
+            {
+              "profile": "BLOOD",
+              "states": 4259,
+              "probability": 0.29895720007874904
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "baseline",
+      "trial": 0,
+      "caseId": "anonymous-7710",
+      "runs": [
+        {
+          "temperature": "cold",
+          "milliseconds": 10540.7245,
+          "digest": "3c998d3edfb9db7d42791c56229b52ce26e07f346b7de9c6af2d275ddf762325",
+          "profiles": [
+            {
+              "profile": "NORMAL",
+              "states": 3449,
+              "probability": 0.6557436651416735
+            },
+            {
+              "profile": "ICE",
+              "states": 3449,
+              "probability": 0.7968047391339065
+            },
+            {
+              "profile": "BLOOD",
+              "states": 3449,
+              "probability": 0.6696563276349868
+            }
+          ]
+        },
+        {
+          "temperature": "warm",
+          "milliseconds": 1081.4014000000006,
+          "digest": "3c998d3edfb9db7d42791c56229b52ce26e07f346b7de9c6af2d275ddf762325",
+          "profiles": [
+            {
+              "profile": "NORMAL",
+              "states": 3449,
+              "probability": 0.6557436651416735
+            },
+            {
+              "profile": "ICE",
+              "states": 3449,
+              "probability": 0.7968047391339065
+            },
+            {
+              "profile": "BLOOD",
+              "states": 3449,
+              "probability": 0.6696563276349868
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "optimized",
+      "trial": 0,
+      "caseId": "anonymous-7710",
+      "runs": [
+        {
+          "temperature": "cold",
+          "milliseconds": 5154.7053,
+          "digest": "3c998d3edfb9db7d42791c56229b52ce26e07f346b7de9c6af2d275ddf762325",
+          "profiles": [
+            {
+              "profile": "NORMAL",
+              "states": 3449,
+              "probability": 0.6557436651416735
+            },
+            {
+              "profile": "ICE",
+              "states": 3449,
+              "probability": 0.7968047391339065
+            },
+            {
+              "profile": "BLOOD",
+              "states": 3449,
+              "probability": 0.6696563276349868
+            }
+          ]
+        },
+        {
+          "temperature": "warm",
+          "milliseconds": 1016.9746999999998,
+          "digest": "3c998d3edfb9db7d42791c56229b52ce26e07f346b7de9c6af2d275ddf762325",
+          "profiles": [
+            {
+              "profile": "NORMAL",
+              "states": 3449,
+              "probability": 0.6557436651416735
+            },
+            {
+              "profile": "ICE",
+              "states": 3449,
+              "probability": 0.7968047391339065
+            },
+            {
+              "profile": "BLOOD",
+              "states": 3449,
+              "probability": 0.6696563276349868
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "optimized",
+      "trial": 1,
+      "caseId": "C001",
+      "runs": [
+        {
+          "temperature": "cold",
+          "milliseconds": 5259.371999999999,
+          "digest": "2caf7690c046597c03dc9cb80477994bfdeb2215a6d1a77cf6d842082c31ed2c",
+          "profiles": [
+            {
+              "profile": "NORMAL",
+              "states": 4259,
+              "probability": 0.298957200078749
+            },
+            {
+              "profile": "ICE",
+              "states": 4259,
+              "probability": 0.4501983128188612
+            },
+            {
+              "profile": "BLOOD",
+              "states": 4259,
+              "probability": 0.29895720007874904
+            }
+          ]
+        },
+        {
+          "temperature": "warm",
+          "milliseconds": 286.3133000000007,
+          "digest": "2caf7690c046597c03dc9cb80477994bfdeb2215a6d1a77cf6d842082c31ed2c",
+          "profiles": [
+            {
+              "profile": "NORMAL",
+              "states": 4259,
+              "probability": 0.298957200078749
+            },
+            {
+              "profile": "ICE",
+              "states": 4259,
+              "probability": 0.4501983128188612
+            },
+            {
+              "profile": "BLOOD",
+              "states": 4259,
+              "probability": 0.29895720007874904
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "baseline",
+      "trial": 1,
+      "caseId": "C001",
+      "runs": [
+        {
+          "temperature": "cold",
+          "milliseconds": 14112.789499999999,
+          "digest": "2caf7690c046597c03dc9cb80477994bfdeb2215a6d1a77cf6d842082c31ed2c",
+          "profiles": [
+            {
+              "profile": "NORMAL",
+              "states": 4259,
+              "probability": 0.298957200078749
+            },
+            {
+              "profile": "ICE",
+              "states": 4259,
+              "probability": 0.4501983128188612
+            },
+            {
+              "profile": "BLOOD",
+              "states": 4259,
+              "probability": 0.29895720007874904
+            }
+          ]
+        },
+        {
+          "temperature": "warm",
+          "milliseconds": 241.03820000000087,
+          "digest": "2caf7690c046597c03dc9cb80477994bfdeb2215a6d1a77cf6d842082c31ed2c",
+          "profiles": [
+            {
+              "profile": "NORMAL",
+              "states": 4259,
+              "probability": 0.298957200078749
+            },
+            {
+              "profile": "ICE",
+              "states": 4259,
+              "probability": 0.4501983128188612
+            },
+            {
+              "profile": "BLOOD",
+              "states": 4259,
+              "probability": 0.29895720007874904
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "optimized",
+      "trial": 1,
+      "caseId": "anonymous-7710",
+      "runs": [
+        {
+          "temperature": "cold",
+          "milliseconds": 5340.878,
+          "digest": "3c998d3edfb9db7d42791c56229b52ce26e07f346b7de9c6af2d275ddf762325",
+          "profiles": [
+            {
+              "profile": "NORMAL",
+              "states": 3449,
+              "probability": 0.6557436651416735
+            },
+            {
+              "profile": "ICE",
+              "states": 3449,
+              "probability": 0.7968047391339065
+            },
+            {
+              "profile": "BLOOD",
+              "states": 3449,
+              "probability": 0.6696563276349868
+            }
+          ]
+        },
+        {
+          "temperature": "warm",
+          "milliseconds": 1734.3828000000003,
+          "digest": "3c998d3edfb9db7d42791c56229b52ce26e07f346b7de9c6af2d275ddf762325",
+          "profiles": [
+            {
+              "profile": "NORMAL",
+              "states": 3449,
+              "probability": 0.6557436651416735
+            },
+            {
+              "profile": "ICE",
+              "states": 3449,
+              "probability": 0.7968047391339065
+            },
+            {
+              "profile": "BLOOD",
+              "states": 3449,
+              "probability": 0.6696563276349868
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "baseline",
+      "trial": 1,
+      "caseId": "anonymous-7710",
+      "runs": [
+        {
+          "temperature": "cold",
+          "milliseconds": 15767.0602,
+          "digest": "3c998d3edfb9db7d42791c56229b52ce26e07f346b7de9c6af2d275ddf762325",
+          "profiles": [
+            {
+              "profile": "NORMAL",
+              "states": 3449,
+              "probability": 0.6557436651416735
+            },
+            {
+              "profile": "ICE",
+              "states": 3449,
+              "probability": 0.7968047391339065
+            },
+            {
+              "profile": "BLOOD",
+              "states": 3449,
+              "probability": 0.6696563276349868
+            }
+          ]
+        },
+        {
+          "temperature": "warm",
+          "milliseconds": 1468.0895,
+          "digest": "3c998d3edfb9db7d42791c56229b52ce26e07f346b7de9c6af2d275ddf762325",
+          "profiles": [
+            {
+              "profile": "NORMAL",
+              "states": 3449,
+              "probability": 0.6557436651416735
+            },
+            {
+              "profile": "ICE",
+              "states": 3449,
+              "probability": 0.7968047391339065
+            },
+            {
+              "profile": "BLOOD",
+              "states": 3449,
+              "probability": 0.6696563276349868
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "baseline",
+      "trial": 2,
+      "caseId": "C001",
+      "runs": [
+        {
+          "temperature": "cold",
+          "milliseconds": 16366.3221,
+          "digest": "2caf7690c046597c03dc9cb80477994bfdeb2215a6d1a77cf6d842082c31ed2c",
+          "profiles": [
+            {
+              "profile": "NORMAL",
+              "states": 4259,
+              "probability": 0.298957200078749
+            },
+            {
+              "profile": "ICE",
+              "states": 4259,
+              "probability": 0.4501983128188612
+            },
+            {
+              "profile": "BLOOD",
+              "states": 4259,
+              "probability": 0.29895720007874904
+            }
+          ]
+        },
+        {
+          "temperature": "warm",
+          "milliseconds": 219.96540000000095,
+          "digest": "2caf7690c046597c03dc9cb80477994bfdeb2215a6d1a77cf6d842082c31ed2c",
+          "profiles": [
+            {
+              "profile": "NORMAL",
+              "states": 4259,
+              "probability": 0.298957200078749
+            },
+            {
+              "profile": "ICE",
+              "states": 4259,
+              "probability": 0.4501983128188612
+            },
+            {
+              "profile": "BLOOD",
+              "states": 4259,
+              "probability": 0.29895720007874904
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "optimized",
+      "trial": 2,
+      "caseId": "C001",
+      "runs": [
+        {
+          "temperature": "cold",
+          "milliseconds": 5147.5304,
+          "digest": "2caf7690c046597c03dc9cb80477994bfdeb2215a6d1a77cf6d842082c31ed2c",
+          "profiles": [
+            {
+              "profile": "NORMAL",
+              "states": 4259,
+              "probability": 0.298957200078749
+            },
+            {
+              "profile": "ICE",
+              "states": 4259,
+              "probability": 0.4501983128188612
+            },
+            {
+              "profile": "BLOOD",
+              "states": 4259,
+              "probability": 0.29895720007874904
+            }
+          ]
+        },
+        {
+          "temperature": "warm",
+          "milliseconds": 265.4533000000001,
+          "digest": "2caf7690c046597c03dc9cb80477994bfdeb2215a6d1a77cf6d842082c31ed2c",
+          "profiles": [
+            {
+              "profile": "NORMAL",
+              "states": 4259,
+              "probability": 0.298957200078749
+            },
+            {
+              "profile": "ICE",
+              "states": 4259,
+              "probability": 0.4501983128188612
+            },
+            {
+              "profile": "BLOOD",
+              "states": 4259,
+              "probability": 0.29895720007874904
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "baseline",
+      "trial": 2,
+      "caseId": "anonymous-7710",
+      "runs": [
+        {
+          "temperature": "cold",
+          "milliseconds": 11063.187100000001,
+          "digest": "3c998d3edfb9db7d42791c56229b52ce26e07f346b7de9c6af2d275ddf762325",
+          "profiles": [
+            {
+              "profile": "NORMAL",
+              "states": 3449,
+              "probability": 0.6557436651416735
+            },
+            {
+              "profile": "ICE",
+              "states": 3449,
+              "probability": 0.7968047391339065
+            },
+            {
+              "profile": "BLOOD",
+              "states": 3449,
+              "probability": 0.6696563276349868
+            }
+          ]
+        },
+        {
+          "temperature": "warm",
+          "milliseconds": 906.3647000000001,
+          "digest": "3c998d3edfb9db7d42791c56229b52ce26e07f346b7de9c6af2d275ddf762325",
+          "profiles": [
+            {
+              "profile": "NORMAL",
+              "states": 3449,
+              "probability": 0.6557436651416735
+            },
+            {
+              "profile": "ICE",
+              "states": 3449,
+              "probability": 0.7968047391339065
+            },
+            {
+              "profile": "BLOOD",
+              "states": 3449,
+              "probability": 0.6696563276349868
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "optimized",
+      "trial": 2,
+      "caseId": "anonymous-7710",
+      "runs": [
+        {
+          "temperature": "cold",
+          "milliseconds": 5168.5019,
+          "digest": "3c998d3edfb9db7d42791c56229b52ce26e07f346b7de9c6af2d275ddf762325",
+          "profiles": [
+            {
+              "profile": "NORMAL",
+              "states": 3449,
+              "probability": 0.6557436651416735
+            },
+            {
+              "profile": "ICE",
+              "states": 3449,
+              "probability": 0.7968047391339065
+            },
+            {
+              "profile": "BLOOD",
+              "states": 3449,
+              "probability": 0.6696563276349868
+            }
+          ]
+        },
+        {
+          "temperature": "warm",
+          "milliseconds": 961.2581999999993,
+          "digest": "3c998d3edfb9db7d42791c56229b52ce26e07f346b7de9c6af2d275ddf762325",
+          "profiles": [
+            {
+              "profile": "NORMAL",
+              "states": 3449,
+              "probability": 0.6557436651416735
+            },
+            {
+              "profile": "ICE",
+              "states": 3449,
+              "probability": 0.7968047391339065
+            },
+            {
+              "profile": "BLOOD",
+              "states": 3449,
+              "probability": 0.6696563276349868
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "caseId": "C001",
+      "temperature": "cold",
+      "baselineMs": 14112.789499999999,
+      "optimizedMs": 5147.5304,
+      "speedup": 2.7416621959143748,
+      "bitIdenticalExport": true
+    },
+    {
+      "caseId": "C001",
+      "temperature": "warm",
+      "baselineMs": 219.96540000000095,
+      "optimizedMs": 265.4533000000001,
+      "speedup": 0.8286406686223183,
+      "bitIdenticalExport": true
+    },
+    {
+      "caseId": "anonymous-7710",
+      "temperature": "cold",
+      "baselineMs": 11063.187100000001,
+      "optimizedMs": 5168.5019,
+      "speedup": 2.140501699341544,
+      "bitIdenticalExport": true
+    },
+    {
+      "caseId": "anonymous-7710",
+      "temperature": "warm",
+      "baselineMs": 1081.4014000000006,
+      "optimizedMs": 1016.9746999999998,
+      "speedup": 1.063351330175668,
+      "bitIdenticalExport": true
+    }
+  ],
+  "qualification": "Sequential isolated Node processes; cold includes planning and export but excludes module loading. Warm repeats the same request. Both versions finish all three exact profiles with the budget clock frozen. Profile exports must match byte for byte after omitting strategyId, which includes the versioned implementation hash. Not a browser or low-end device benchmark."
+}
